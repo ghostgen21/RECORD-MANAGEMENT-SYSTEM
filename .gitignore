@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+**/venv/
+
+# Django artifacts
+**/__pycache__/
+*.pyc
+db.sqlite3
+
+# Node modules
+/hospital-management-system/frontend/node_modules
+
+# Build artifacts
+/hospital-management-system/frontend/dist
+/hospital-management-system/frontend/coverage
+
+# IDE files
+.idea/
+*.swp
+*.swo
+
+# Ignore project folder
+RECORD-MANAGEMENT-SYSTEM/
