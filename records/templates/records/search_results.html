@@ -1,0 +1,123 @@
+{% extends 'records/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Search</h1>
+</div>
+
+<!-- Search Form -->
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="get" action="{% url 'search_results' %}">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label fw-bold">Search For:</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="search_type" value="patient" 
+                               id="search_patient" {% if search_type == 'patient' %}checked{% endif %}>
+                        <label class="form-check-label" for="search_patient">
+                            Patients
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="search_type" value="doctor" 
+                               id="search_doctor" {% if search_type == 'doctor' %}checked{% endif %}>
+                        <label class="form-check-label" for="search_doctor">
+                            Doctors
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label for="search_query" class="form-label fw-bold">Search Term:</label>
+                    <input type="text" class="form-control" id="search_query" name="search_query" 
+                           value="{{ query }}" placeholder="Enter name or ID...">
+                </div>
+                
+                <div class="col-md-3 mb-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-1"></i> Search
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Search Results -->
+{% if query %}
+<div class="card shadow">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">
+            Search Results for "{{ query }}" 
+            <span class="badge bg-info">{{ results|length }} found</span>
+        </h6>
+    </div>
+    <div class="card-body">
+        {% if results %}
+            {% if search_type == 'patient' %}
+                <!-- Patient Results Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in results %}
+                            <tr>
+                                <td><strong>{{ patient.patient_id }}</strong></td>
+                                <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                                <td>{{ patient.gender }}</td>
+                                <td>{{ patient.phone_number }}</td>
+                                <td>
+                                    <a href="{% url 'patient_detail' patient.patient_id %}" class="btn btn-sm btn-outline-primary">View</a>
+                                    <a href="{% url 'patient_edit' patient.patient_id %}" class="btn btn-sm btn-outline-info">Edit</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <!-- Doctor Results Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for doctor in results %}
+                            <tr>
+                                <td><strong>{{ doctor.username }}</strong></td>
+                                <td>{{ doctor.first_name }} {{ doctor.last_name }}</td>
+                                <td>{{ doctor.email }}</td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View Profile</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                No {{ search_type }}s found matching "{{ query }}".
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

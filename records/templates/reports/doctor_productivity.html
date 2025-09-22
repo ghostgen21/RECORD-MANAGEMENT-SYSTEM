@@ -1,0 +1,41 @@
+{% extends 'records/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Doctor Productivity Report</h1>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Doctor Appointment Statistics</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Doctor Username</th>
+                        <th>Doctor Name</th>
+                        <th>Total Appointments</th>
+                        <th>Completed Appointments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctor_stats %}
+                    <tr>
+                        <td>{{ doctor.doctor__username }}</td>
+                        <td>{{ doctor.doctor__first_name }} {{ doctor.doctor__last_name }}</td>
+                        <td>{{ doctor.total_appointments }}</td>
+                        <td>{{ doctor.completed_appointments }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No doctor productivity data.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
